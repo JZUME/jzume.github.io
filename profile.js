@@ -169,10 +169,8 @@
   });
 
   /* ---------------------------------------------------------- guestbook */
-  // giscus, themed to match whichever layout is on.
-  var gbTheme = function () {
-    return { emo: "noborder_light", scene: "noborder_dark", nt: "light" }[themes[ti][0]] || "preferred_color_scheme";
-  };
+  // giscus, always light, on its own white card so it reads on every layout.
+
   var gb = $("guestbook");
   var loadGuestbook = function () {
     if (!gb || gb.getAttribute("data-loaded")) return;
@@ -186,7 +184,7 @@
       "data-category": gb.dataset.category, "data-category-id": gb.dataset.categoryId,
       "data-mapping": "specific", "data-term": "Guestbook", "data-strict": "1",
       "data-reactions-enabled": "1", "data-emit-metadata": "0",
-      "data-input-position": "top", "data-theme": gbTheme(), "data-lang": "en", "data-loading": "lazy"
+      "data-input-position": "top", "data-theme": "light", "data-lang": "en", "data-loading": "lazy"
     };
     Object.keys(cfg).forEach(function (k) { s.setAttribute(k, cfg[k]); });
     gb.appendChild(s);
@@ -203,10 +201,6 @@
       io.observe(gb);
     } else loadGuestbook();
   }
-  if (tb) tb.addEventListener("click", function () {
-    var f = document.querySelector("iframe.giscus-frame");
-    if (f) f.contentWindow.postMessage({ giscus: { setConfig: { theme: gbTheme() } } }, "https://giscus.app");
-  });
 
   /* ---------------------------------------------------------- live facts */
   var get = function (url) {
