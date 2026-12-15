@@ -311,16 +311,15 @@ body[data-theme="nt"] .box { border: 2px solid; border-color: #fff #404040 #4040
 .t5 { background: #c70036; } .t6 { background: #24292f; } .t7 { background: #2f6fb5; } .t8 { background: #c2410c; }
 .top8 li:nth-child(odd) .tile { transform: rotate(-2deg); } .top8 li:nth-child(even) .tile { transform: rotate(2deg); }
 
-/* ----------------------------------------------------------- comments */
+/* ----------------------------------------------------------- guestbook */
 
-.comments { list-style: none; margin: 0 0 10px; padding: 0; }
-.comments li { display: grid; grid-template-columns: 100px 1fr; gap: 12px; padding: 10px; background: var(--kv-th); margin-bottom: 6px; }
-.comments .who { display: flex; flex-direction: column; align-items: center; gap: 4px; font-weight: 700; font-size: 11px; text-align: center; overflow-wrap: anywhere; color: var(--link); }
-.mini-pfp { display: block; width: 60px; height: 60px; border: 2px solid #000; background: #2a0a3a center / cover no-repeat; image-rendering: pixelated; }
-.comments .when { display: block; margin: 0 0 4px; }
-.comments p { font-size: 13px; }
 .add-comment { margin: 0; font-weight: 700; }
 .add-comment small { font-weight: 400; }
+
+.sign-me { font-size: 13px; }
+.sign-me strong { font-family: var(--comic); font-size: 18px; color: var(--label); }
+.guestbook { min-height: 120px; }
+.guestbook iframe { color-scheme: normal; }
 
 /* ----------------------------------------------------------- real talk */
 
@@ -366,7 +365,6 @@ body[data-theme="nt"] .box { border: 2px solid; border-color: #fff #404040 #4040
   .pfp canvas { width: 120px; height: 120px; }
   .memes { grid-template-columns: 1fr; }
   .top8 { grid-template-columns: repeat(2, 1fr); }
-  .comments li { grid-template-columns: 70px 1fr; }
   .logo { font-size: 28px; }
   .tagline { grid-column: 1 / -1; }
 }

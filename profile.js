@@ -43,8 +43,6 @@
       }
     };
     draw(false);
-    var mini = cv.toDataURL();
-    document.querySelectorAll(".mini-pfp").forEach(function (el) { el.style.backgroundImage = "url(" + mini + ")"; });
     if (!reduce) {
       setInterval(function () {
         draw(true);
@@ -168,6 +166,42 @@
     timer = setInterval(schedule, 40); schedule();
     if (!reduce) meter();
     setPlaying(true);
+  });
+
+  /* ---------------------------------------------------------- guestbook */
+  // giscus, themed to match whichever layout is on.
+  var gbTheme = function () {
+    return { emo: "purple_dark", scene: "noborder_dark", nt: "light" }[themes[ti][0]] || "preferred_color_scheme";
+  };
+  var gb = $("guestbook");
+  var loadGuestbook = function () {
+    if (!gb || gb.getAttribute("data-loaded")) return;
+    gb.setAttribute("data-loaded", "1");
+    var s = document.createElement("script");
+    s.src = "https://giscus.app/client.js";
+    s.async = true;
+    s.crossOrigin = "anonymous";
+    var cfg = {
+      "data-repo": gb.dataset.repo, "data-repo-id": gb.dataset.repoId,
+      "data-category": gb.dataset.category, "data-category-id": gb.dataset.categoryId,
+      "data-mapping": "specific", "data-term": "Guestbook", "data-strict": "1",
+      "data-reactions-enabled": "1", "data-emit-metadata": "0",
+      "data-input-position": "top", "data-theme": gbTheme(), "data-lang": "en", "data-loading": "lazy"
+    };
+    Object.keys(cfg).forEach(function (k) { s.setAttribute(k, cfg[k]); });
+    gb.appendChild(s);
+  };
+  if (gb) {
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); loadGuestbook(); }
+      }, { rootMargin: "400px" });
+      io.observe(gb);
+    } else loadGuestbook();
+  }
+  if (tb) tb.addEventListener("click", function () {
+    var f = document.querySelector("iframe.giscus-frame");
+    if (f) f.contentWindow.postMessage({ giscus: { setConfig: { theme: gbTheme() } } }, "https://giscus.app");
   });
 
   /* ---------------------------------------------------------- live facts */
