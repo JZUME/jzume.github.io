@@ -326,7 +326,7 @@ body[data-theme="nt"] .box { border: 2px solid; border-color: #fff #404040 #4040
   padding: 12px;
 }
 .guestbook a { color: #1238c7; }
-.guestbook iframe { color-scheme: normal; }
+.guestbook iframe { color-scheme: light dark; }
 
 /* ----------------------------------------------------------- real talk */
 
