@@ -171,7 +171,7 @@
   /* ---------------------------------------------------------- guestbook */
   // giscus, themed to match whichever layout is on.
   var gbTheme = function () {
-    return { emo: "purple_dark", scene: "noborder_dark", nt: "light" }[themes[ti][0]] || "preferred_color_scheme";
+    return { emo: "noborder_light", scene: "noborder_dark", nt: "light" }[themes[ti][0]] || "preferred_color_scheme";
   };
   var gb = $("guestbook");
   var loadGuestbook = function () {
@@ -190,6 +190,10 @@
     };
     Object.keys(cfg).forEach(function (k) { s.setAttribute(k, cfg[k]); });
     gb.appendChild(s);
+    var w = gb.querySelector(".gb-wait");
+    window.addEventListener("message", function (e) {
+      if (e.origin === "https://giscus.app" && w) { w.remove(); w = null; }
+    });
   };
   if (gb) {
     if ("IntersectionObserver" in window) {
